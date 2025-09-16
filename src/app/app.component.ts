@@ -1,4 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { DataService } from './services/data.service';
+import { MenuController } from '@ionic/angular';
+import { Componente } from './Interfaces/interfaces';
+import { Observable } from 'rxjs/internal/Observable';
 
 @Component({
   selector: 'app-root',
@@ -6,6 +10,14 @@ import { Component } from '@angular/core';
   styleUrls: ['app.component.scss'],
   standalone: false,
 })
-export class AppComponent {
-  constructor() {}
+export class AppComponent implements OnInit {
+
+  componentes: Observable<Componente[]> | undefined;
+    constructor(private menuCrl: MenuController,
+      private dataService: DataService
+    ) { }
+
+    ngOnInit() {
+      this.componentes = this.dataService.getMenuOpts();
+    }
 }

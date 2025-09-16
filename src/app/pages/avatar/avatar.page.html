@@ -1,0 +1,41 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+        <ion-back-button defaultHref="/inicio"
+        color="primary"
+        ></ion-back-button>
+      </ion-buttons>
+    <ion-title color="primary">avatar</ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button >
+        <ion-avatar>
+          <!-- <img src="/assets/stanford.png" /> -->
+           <ion-img src="/assets/stanford.png"></ion-img>
+        </ion-avatar>
+      </ion-button>
+    </ion-buttons>
+
+
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-chip color="primary" outline="true"
+    *ngFor="let item of [1,1,1,1,1,1]">
+    <ion-avatar>
+      <img src="/assets/stanford.png" />
+    </ion-avatar>
+    <ion-label>Default</ion-label>
+  </ion-chip>
+
+  <ion-list>
+    <ion-item *ngFor="let item of [1,1,1,1,1,1]">
+      <ion-avatar slot="start">
+        <img src="/assets/stanford.png" />
+      </ion-avatar>
+      <ion-label>Stanford Pinnes</ion-label>
+    </ion-item>
+  </ion-list>
+
+</ion-content>
